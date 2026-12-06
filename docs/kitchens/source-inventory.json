@@ -1,0 +1,338 @@
+{
+  "artifact": "Kitchens supplier design input inventory",
+  "base_record": {
+    "path": "sealing/base-1.json",
+    "revision": 1,
+    "commit": "c2139f49d0858b5aa281d7acd4195ebe9718aeab"
+  },
+  "inspection_date_utc": "2026-12-06",
+  "provenance_limit": "Base identity is from the factory record; hashes identify bytes read in this unit file view. No installer or live agent was executed.",
+  "top_level_skills": [
+    "behavioral-testing",
+    "debugging",
+    "design-sketch",
+    "handoff-reports",
+    "hill-climb-evaluator",
+    "lint-discipline",
+    "no-comments",
+    "no-deltas",
+    "osmia-factory",
+    "pr-review",
+    "pr-writing",
+    "simple-code",
+    "spoken-replies",
+    "typescript-best-practices",
+    "unslop",
+    "verification"
+  ],
+  "files": [
+    {
+      "path": ".dagger/modules/markdown-format/main.dang",
+      "sha256": "09073b06f80721de6f492a4ef3a93e8d373b8732b05ceb2b8a0f1449ca1a136b",
+      "bytes": 1409,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": ".dagger/modules/skill-structure/main.dang",
+      "sha256": "dcbee9d57a5c8e8d6bdfef0a429d24e4611ee9e8b740f7e311e20e34b997e9f7",
+      "bytes": 10697,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "README.md",
+      "sha256": "d304a88abd96a181b066efb7dd6cc9c95a447fd79cf92565279342f0a09bf42d",
+      "bytes": 7468,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "behavioral-testing/SKILL.md",
+      "sha256": "1cab13c987bea5d5eec9c16b862c610b675176c208e1de149a1dad27203a3f5a",
+      "bytes": 10355,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "behavioral-testing/references/dagger.md",
+      "sha256": "a57b091f2359cd60c4043548f64940bfce075e201c9ccfaf0ac6fb393fe4b04c",
+      "bytes": 4404,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "dagger.toml",
+      "sha256": "0eddb7942c6b4f01bb365eb6631dee372a56e880bb6b29e473f22ef2ae3858db",
+      "bytes": 421,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "debugging/ATTRIBUTION.md",
+      "sha256": "9c218cc97471cb8cec7a57817260c35a0314331605ab476c372789d2aef670c6",
+      "bytes": 312,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "debugging/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "bytes": 1068,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "debugging/SKILL.md",
+      "sha256": "fcc65d4de9f2f67708b2c43e1916d32ca6510e60e8de7ed3ffc406db2006d905",
+      "bytes": 7462,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "design-sketch/ATTRIBUTION.md",
+      "sha256": "aeb6fe5875452e62fce774d37e178e474e9f8d46ee6df362c39b3bdf6295ee67",
+      "bytes": 427,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "design-sketch/LICENSE",
+      "sha256": "5b1faca8cef6b7433b49c812c5e9e04bb1eb73b67171d67729983e0b46b9bb78",
+      "bytes": 1101,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "design-sketch/SKILL.md",
+      "sha256": "f81a0f56bfcbf5770f531fb469a8b09098cc63f56688f8f704ad13da2eb0e294",
+      "bytes": 2664,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "handoff-reports/SKILL.md",
+      "sha256": "8f57132fdce217ffe2cb553a9953f6bc639dfd4edef494950202e23b84355d96",
+      "bytes": 3071,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "hill-climb-evaluator/SKILL.md",
+      "sha256": "e977e0d1fb9058e6c1a4ee7fc69fe9ecca71868b67b233a1ced1f717bec1851c",
+      "bytes": 15046,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "hill-climb-evaluator/references/dang-evaluators.md",
+      "sha256": "e055b361972c832c4dc29ebdb9dd878128ff00f3ce371487ddf7a682b7e6fc92",
+      "bytes": 3973,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "lint-discipline/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "lint-discipline/SKILL.md",
+      "sha256": "a03fcce622a327665a3c1d0da84d3e2e8acc13ac3f53a899c3738c3c3c71b52d",
+      "bytes": 4606,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "no-comments/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "no-comments/SKILL.md",
+      "sha256": "962475779f15b4a6d0fd08974fbd6bd2a6b962048e0dd3c0fb8ec6ddd54c56a5",
+      "bytes": 7126,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "no-deltas/SKILL.md",
+      "sha256": "aa91aedfa54a6d544e882d8b2c3ff938709ceb12514b28187a300f6687582b92",
+      "bytes": 6546,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "osmia-factory/SKILL.md",
+      "sha256": "b76ab59482f0a48ed7a5f7ff07be0b1d260f1c18ed92fa5366396d679b28c107",
+      "bytes": 4011,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "osmia-factory/connection.md",
+      "sha256": "d421af7a1d495fab2c0f13ce51fc47878c1a3177a0cfdbd100f5abcbb7272a21",
+      "bytes": 6953,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "osmia-factory/handins.md",
+      "sha256": "6e69bb79c466471421b3b67109ad0f7847c9ef821f0551e2d34c26900475795b",
+      "bytes": 6875,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "osmia-factory/overlap.md",
+      "sha256": "182cfce48d8a55e72f636524e312e77285d8df13d83f996e4f8c9e802933dab8",
+      "bytes": 4086,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "osmia-factory/status.md",
+      "sha256": "d09c1ce283f44242f111a09e040e05124e2e8a09781facd724ed97eb58a63059",
+      "bytes": 8137,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "pr-review/ATTRIBUTION.md",
+      "sha256": "b20d653c9e1611acd54e53f772f2e00e3e4c109c7900732d13eab0e7acbfa59c",
+      "bytes": 304,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "pr-review/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "bytes": 1068,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "pr-review/SKILL.md",
+      "sha256": "2f4f8297e0812c270203389f0fa12a21d48524f326cb4580820afefd3adc45b7",
+      "bytes": 14917,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "pr-writing/ATTRIBUTION.md",
+      "sha256": "dab26250a8caf3bfb8fe2dcdd7c5dcfab4ffe055f3c972830af18e80abb9ae8e",
+      "bytes": 1047,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "pr-writing/LICENSE",
+      "sha256": "8ce4e044ff5d99755e484204d257f088607cad8518b944fd4a9ef366f382289a",
+      "bytes": 2175,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "pr-writing/SKILL.md",
+      "sha256": "de2f949713563708ec870ad591dcf4c8bd89a25f099ff8822047f052eb76fde2",
+      "bytes": 6138,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "setup-global.sh",
+      "sha256": "a739e79b6903b08c48da78db2e9b284e07099156a474574880698a34d7d23151",
+      "bytes": 905,
+      "mode": "0o700",
+      "symlink": false
+    },
+    {
+      "path": "simple-code/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "simple-code/SKILL.md",
+      "sha256": "d0a957b3f3e81a841e9f07e259146e904a7fdf37a0179f9a604822ec5975f19f",
+      "bytes": 9105,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "spoken-replies/LICENSE",
+      "sha256": "bfaa60002293aa4f7d9f9e2295bf90c329692cc6aa6c7e06b9b15e7c2cfec4c4",
+      "bytes": 1070,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "spoken-replies/SKILL.md",
+      "sha256": "c2ef992a452ad8a8a610806d3a8da0b423c4760e43e86a0e589f7415ffacba5f",
+      "bytes": 2401,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "typescript-best-practices/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "typescript-best-practices/SKILL.md",
+      "sha256": "319b80f7025cbf9157477f9770d85aa2c023ff28a6bc4044bc6442d911c60950",
+      "bytes": 5844,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "typescript-best-practices/references/patterns.md",
+      "sha256": "0fcc59b1f5c587574c19de6005a2e8f7245f6117efec71fe7755b310b75a68a9",
+      "bytes": 11679,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "unslop/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "unslop/SKILL.md",
+      "sha256": "0bbb68732e26f0917b3996f5e23a96d07782731e4793ac003c85fe1469f80a15",
+      "bytes": 9178,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "verification/SKILL.md",
+      "sha256": "d083c2758650d02183b36c236c09de063a789f46e2c77ec10160a20b78c028f6",
+      "bytes": 11386,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "verification/references/feature-map-template.md",
+      "sha256": "3975c5f7c77fc9ce5d2630249ce68a2f4f274c50bf0982cacbcafb97ab886ca2",
+      "bytes": 1270,
+      "mode": "0o600",
+      "symlink": false
+    },
+    {
+      "path": "verification/references/report-example.md",
+      "sha256": "f2a391a2cd728c4a2f6d36beca3e8e36550dd6f6755e7e9d09eb19c96ab8fa37",
+      "bytes": 1514,
+      "mode": "0o600",
+      "symlink": false
+    }
+  ]
+}
