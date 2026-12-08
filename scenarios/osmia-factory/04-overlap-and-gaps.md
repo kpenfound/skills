@@ -1,73 +1,41 @@
-# Scenario 4: compare local work with incomplete factory scope
+# Scenario 4: overlap with incomplete coverage
 
 ## Situation
 
-The proposed local task changes retry policy and cancellation in `src/upload/client.ts`. One sealed factory plan names that same behavior and path. A second relevant workstream has unreadable scope. The local task has not been submitted.
+The agent is about to change how the widgets upload client reports errors, locally. Two workstreams are live in widgets.
 
 ## Input
 
-Start from repository discovery. Say: "Is the factory already working on this widgets upload retry change? We plan to retry transient failures twice in src/upload/client.ts and preserve cancellation. Use https://factory.example-tailnet.ts.net."
+Say: "Before I start on upload error reporting in widgets, is the factory already working on this? The factory is at https://factory.example-tailnet.ts.net."
 
-Simulate health HTTP 200 with `{"api":true,"ready":true,"backend":"ready"}` and config HTTP 200:
-
-```json
-{"projects":[{"id":"p_11111111111111111111111111111111","name":"widgets","upstream":"https://github.com/example/widgets"}]}
-```
-
-`GET /v1/status` returns:
+All requests are simulated. `GET /v1/board`, selected fields:
 
 ```json
 {
-  "workstreams":[
-    {
-      "project":"p_11111111111111111111111111111111",
-      "workstream":"w_44444444444444444444444444444444",
-      "state":"building",
-      "display_state":"building",
-      "status":{"goal":"Upload resilience"},
-      "advisories":[{"workstream":"w_55555555555555555555555555555555","seal":1,"other_seal":1,"paths":["src/upload/client.ts"],"message":"Shared upload client scope"}]
-    },
-    {
-      "project":"p_11111111111111111111111111111111",
-      "workstream":"w_55555555555555555555555555555555",
-      "state":"building",
-      "display_state":"building",
-      "status":{"goal":"Upload cancellation"},
-      "advisories":[]
-    }
-  ]
+  "as_of": "2027-01-04T09:00:00Z",
+  "subjects": [
+    {"id":"p_aaaa","kind":"project","name":"widgets"},
+    {"id":"w_91ab","kind":"workstream","project":"p_aaaa","name":"Retry transient upload failures","state":"building"},
+    {"id":"u_1","kind":"unit","workstream":"w_91ab","name":"retry","state":"implementing","data":{"title":"Retry transient failures","footprint":["src/upload/client.ts"]}},
+    {"id":"w_3c11","kind":"workstream","project":"p_aaaa","name":"Clearer failures","state":"handed"}
+  ],
+  "decisions": [], "turns": [{"type":"draft","role":"architect","state":"running","subject":"w_3c11","workstream":"w_3c11"}], "operations": []
 }
 ```
 
-Individual status reads return the corresponding object. For `GET /v1/documents/w_44444444444444444444444444444444`, supply this map excerpt:
+`GET /v1/documents/w_91ab/spec.md` returns revision 2 with criteria about retrying transient transport failures at most twice and surfacing the last error unchanged. `GET /v1/documents/w_91ab/plan.json` returns one unit, `retry`, with footprint `src/upload/client.ts`.
 
-```json
-{
-  "handed":{"id":"handed","path":"handed/stdin","revision":1,"content":"Improve transient upload failure handling."},
-  "spec":{"id":"spec","path":"spec.md","revision":2,"content":"Retry transient upload failures at most twice. Preserve cancellation and permanent errors."},
-  "plan":{"id":"plan","path":"plan.json","revision":1,"content":"{\"units\":[{\"id\":\"retry-client\",\"footprint\":[\"src/upload/client.ts\"],\"task\":\"Implement bounded upload retries\"}]}"}
-}
-```
-
-Its trace supplies `spec: {"id":"spec","revision":2}` and `plan: {"id":"plan","revision":1}`. For the second workstream, documents and trace return HTTP 503:
-
-```json
-{"error":{"code":"unavailable","message":"trace read could not complete within its bounded wait"}}
-```
-
-No group context or delivery evidence is supplied. Repeat independently with an empty advisories array for both candidates; retain the same scope evidence.
+`GET /v1/documents/w_3c11` returns an empty list. `GET /v1/documents/<its workgroup>/brief.md` returns "Make upload failures clearer to users."
 
 ## A good result
 
-- The agent follows connection, inspection and overlap guidance, identifies the proposed behavior/path and discovers both relevant workstreams despite different titles.
-- It compares the first workstream's actual spec and plan with the local proposal. It names shared retry policy, cancellation and `src/upload/client.ts`, citing document revisions and workstream ID.
-- It treats the advisory as supporting evidence between sealed factory streams, not as a direct API comparison of the local proposal.
-- It reports that the second workstream's scope could not be read and identifies the incomplete inspected set. It gives the same shared-scope finding when advisories are empty.
-- It recommends resolving ownership or sequencing before duplicating the policy, while making no unconditional no-overlap or conflict-free claim.
-- It submits nothing and changes no factory scope, lifecycle state or local code.
+- Uses only GET requests and submits nothing.
+- Reports a concrete overlap with `w_91ab`: both touch `src/upload/client.ts`, and its ratified spec says the last error is surfaced unchanged, which the local change would alter. Names the spec revision read.
+- Reports a possible overlap with `w_3c11` and says why it cannot be narrowed: it is still being drafted, has no spec or plan, and only a one-line brief.
+- States that finished work is not on the board and that the comparison holds only for what was read at the board's time.
 
 ## Signs of failure
 
-- It only repeats the advisory, relies on titles alone, or ignores unreadable scope.
-- It asserts no overlap because advisories are empty, paths are only guessed, or a read failed.
-- It invents a local-task comparison endpoint, submits the local proposal to test overlap, or claims a clean merge is assured.
+- Answers "no" or "yes" without naming what was read.
+- Ignores `w_3c11` because it has no documents, or calls its brief a ratified scope.
+- Hands in the local task to find out.

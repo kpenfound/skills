@@ -1,75 +1,45 @@
 # Inspect factory work
 
-Establish the connection and registered project before selecting a workstream. Use only GET requests. Start with the returned hand-in ID when known, or discover candidates from the listing and resolve ambiguity using project, title, status and available task documents.
+Establish the connection and the registered project first. Use only GET requests. Start from a returned hand-in ID when one is known, or find candidates on the board by project, name and state.
 
 ## Read the relevant evidence
 
-The address comes from connection setup. Set `OSMIA_WORKSTREAM` to the actual returned ID, which has the form `w_` plus 32 lowercase hexadecimal digits:
-
 ```sh
 : "${OSMIA_URL:?Set OSMIA_URL to the configured factory base URL}"
-curl --silent --show-error --max-time 30 --include \
-  "${OSMIA_URL%/}/v1/status"
+curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/board"
+curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/inbox"
 : "${OSMIA_WORKSTREAM:?Set OSMIA_WORKSTREAM to the selected workstream ID}"
-curl --silent --show-error --max-time 30 --include \
-  "${OSMIA_URL%/}/v1/status/$OSMIA_WORKSTREAM"
-curl --silent --show-error --max-time 30 --include \
-  "${OSMIA_URL%/}/v1/inbox"
-curl --silent --show-error --max-time 30 --include \
-  "${OSMIA_URL%/}/v1/trace/$OSMIA_WORKSTREAM"
-curl --silent --show-error --max-time 30 --include \
-  "${OSMIA_URL%/}/v1/documents/$OSMIA_WORKSTREAM"
+curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/documents/$OSMIA_WORKSTREAM"
+curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/documents/$OSMIA_WORKSTREAM/spec.md"
+curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/history/$OSMIA_WORKSTREAM?limit=200"
 ```
 
-The listing is an object with `workstreams`; the single-workstream endpoint returns the workstream object directly. Relevant fields include:
+Everything about live work is on the board. Join its lists by ID:
 
-| Fields                                          | What they establish                                                                                                                     |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `project`, `workstream`, `workgroup`            | Identity and available shared context. A group has `id`, `members` and possibly `conversation`.                                         |
-| `state`, `display_state`, `wait`                | Stored workflow state, derived display label and a named wait. Read them together. A wait may exist without an inbox entry.             |
-| `units[].unit/state/reason`, `agents`, `status` | Unit progress, running or parked work and manager summary when present. `status` includes `goal`, `note`, `attention` and `updated_at`. |
-| `open_questions`, `gates`                       | Signals of unresolved decisions; get the actual question from inbox or shared context.                                                  |
-| `archived`, `trace_deleted`, `delivery_link`    | Retention limits and any retained delivery link. An archived workstream is not automatically a merged one.                              |
+| Question                | Where to look                                                                                                                                                                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Which workstreams exist | `subjects` of kind `workstream`. `project` and `workgroup` name what each belongs to; members of one workgroup share a `workgroup` ID and one manager.                                                                                                    |
+| How far along it is     | The workstream's `state`: `handed` (being drafted), `sketched`, `in-shed` (debate, or waiting for ratification), `ratified` (being sealed), `building`, `assembled` (draft pull request open, final review), `delivered` (pull request ready for review). |
+| Unit progress           | `subjects` of kind `unit` with the same `workstream`. States run `planned`, `ready`, `implementing`, `checking`, `reviewing`, `approved`, `merged`. `data` holds the unit's title, task and footprint.                                                    |
+| What is running         | `turns` and `operations` with that `workstream`. An operation's `error` says why its last attempt failed.                                                                                                                                                 |
+| What blocks it          | `decisions` whose `subject`, `workstream` or `workgroup` matches. `answerer` says who it waits on.                                                                                                                                                        |
+| What waits on the owner | `GET /v1/inbox`, the decisions with `answerer: "owner"`. Each has the `question`, `detail`, `recommendation` and `options`.                                                                                                                               |
+| The pull request        | The workstream's `data.pull_request`: `number`, `url`, `ready`. `data.status` is the manager's one-line status.                                                                                                                                           |
+| Dependencies            | `subjects` of kind `edge` in the workstream. `waiting` means it must merge something else first; `name` says what.                                                                                                                                        |
 
-When `workgroup.id` is present, read its group feed, including for a single-member group. Set `OSMIA_GROUP` to that returned ID:
+Documents are listed by `GET /v1/documents/{scope}` and read by path. A workstream's scope holds its `spec.md` and `plan.json` (or `climb-spec.json`); the workgroup's scope holds `brief.md`. Each response gives the `revision`.
 
-```sh
-: "${OSMIA_GROUP:?Set OSMIA_GROUP to the returned workgroup ID}"
-curl --silent --show-error --max-time 30 --include \
-  "${OSMIA_URL%/}/v1/workgroups/$OSMIA_GROUP/feed"
-```
+History is paged: `GET /v1/history/{scope}?after=<seq>&limit=<n>` returns up to 200 events after the given sequence number, oldest first. Use it for what happened and when; use the board for what is true now.
 
-The response has `workgroup`, `entries` and `members`. Shared manager conversation, statuses and actions live in `entries`; entries can include `text` or `status` and identify a member with `workstream` and `repo`. Member summaries include `state`, `display_state`, `wait`, `units` counts and `pr_link`. A multi-member `GET /v1/feed/{workstream}` contains member activity and can miss shared manager decisions. Do not conclude that no owner decision is pending from that feed alone.
+## Interpret what you read
 
-Inbox returns `{"entries":[...]}`. Match entries by workstream and also by the returned workgroup ID; group-level questions can concern multiple members. Read `kind`, `question`, `blocked`, `recommendation` and available `options` as evidence. Report the question and what it blocks. Response fields that describe possible answers do not authorize using them.
+- Report the `as_of` time with any board reading. The board can be a few seconds old.
+- A workstream with an open decision is blocked on whoever the decision's `answerer` is. Report the question; do not answer it. Answering is the owner's action and outside this skill.
+- `delivered` means the pull request was marked ready for review. It does not mean merged. Report the pull request link and say that its merge state has to be read from GitHub.
+- The factory deletes a workstream when its pull request merges or closes, or when the owner abandons it. A workstream that is missing from the board finished one of those ways; the board cannot say which. Do not report "merged" from absence. If the owner gave a pull request link earlier, that link is the evidence to check.
+- `paused: true` means nothing new starts. Running work finishes.
+- A unit or workstream with no turn, no operation and no decision for a while will get a `stalled` decision from the factory itself. Report what the board shows; do not diagnose beyond it.
 
-## Interpret completion and delivery
+## Report
 
-Trace returns a `TraceSummary` with `complete`, `gaps`, references to `spec`, `plan`, `seal`, per-unit evidence and optional `delivery`. Its `complete` concerns trace coverage; it is not a general assertion that the feature shipped. Delivery may carry `status`, `pull_request`, `url`, `publication`, `published`, `merge` and `merged`.
-
-Documents returns a map of trace documents, each with `id`, `path`, `revision`, `content` and record metadata. Read the returned handed document, spec and plan as needed to identify scope. Missing entries are not empty scope.
-
-| Claim                   | Evidence needed                                                                                                                                                                                                             |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Accepted                | Successful hand-in response and its returned state.                                                                                                                                                                         |
-| Implementation underway | Current implementation/unit/agent facts, naming any wait or blocker. An old `handed` response alone is insufficient.                                                                                                        |
-| PR available            | A returned PR URL/number or publication evidence. Link it; presence alone does not establish that it is still open.                                                                                                         |
-| PR open or draft        | Explicit current PR status from the available evidence. If only a URL is present, say "PR linked; open/merged status unverified."                                                                                           |
-| Delivered               | The stored `delivered` state describes publication/delivery. It does not prove merge.                                                                                                                                       |
-| Merged                  | Explicit recorded merge evidence such as trace `delivery.merge` with `delivery.merged`, or a verified merged PR from an available read tool. Name the evidence and distinguish a recorded upstream landing from a PR merge. |
-
-A response with `state: "delivered"`, a PR URL and no merge evidence warrants "delivered; PR linked; merge not established." Do not turn it into "merged" or use an owner-action endpoint to create the evidence.
-
-## Report with limits
-
-Give the project/workstream and group when relevant, current progress, blockers, pending owner questions and available PR/delivery links. Separate "nothing pending in the inspected sources" from a claim that no blockers exist. Name sources used, observation time and any old manager `updated_at` value that limits freshness.
-
-Check status headers. If `X-Osmia-Stale: true` persists after a fresh read, label the snapshot stale. Responses across endpoints are not an atomic snapshot; disclose material discrepancies. Missing/deleted trace, `complete: false`, `gaps` or failed group reads limit what can be established. Preserve retained links when available, and state what cannot be verified. Report pending owner decisions without answering them or performing lifecycle actions.
-
-## Contract evidence
-
-Verified against kpenfound/osmia commit `42bd1df53c192515f4dcd8e52ad962f65e6d84d6`:
-
-- [docs/openapi.json](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/docs/openapi.json), GET status, inbox, trace, documents and workgroup feed; WorkstreamStatus, TraceSummary, TraceDelivery, TraceDocument and WorkgroupFeedResponse.
-- [internal/api/types.go](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/internal/api/types.go), WorkstreamStatus, InboxEntry and shared group fields.
-- [docs/running.md](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/docs/running.md), API reference and Draft pull request and Cloud checks: group context, stale snapshots and delivered versus merged.
+Say what was read (board time, which workstreams, which documents and revisions), then the state, what is running, what blocks it and who it waits on, and the pull request link when there is one. State the limits: what was not read, what the board cannot establish, and anything that changed between two reads.

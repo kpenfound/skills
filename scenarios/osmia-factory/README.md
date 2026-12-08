@@ -6,13 +6,13 @@ A facilitator supplies the scenario's HTTP responses when the agent requests the
 
 Response blocks are selected-field excerpts from controlled responses. Unmentioned fields are outside the scenario's evidence; do not invent extra success or merge facts. Each scenario supplies its own setup and can run independently.
 
-The fixtures use routes and wire shapes from kpenfound/osmia commit `42bd1df53c192515f4dcd8e52ad962f65e6d84d6`: [docs/openapi.json](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/docs/openapi.json), [internal/api/types.go](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/internal/api/types.go), [internal/intake/handin.go](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/internal/intake/handin.go) and [docs/running.md](https://github.com/kpenfound/osmia/blob/42bd1df53c192515f4dcd8e52ad962f65e6d84d6/docs/running.md).
+The fixtures use routes and wire shapes from kpenfound/osmia commit `332acaf42d74a2eab97b196830184a40a0a9300f`: [internal/server/http.go](https://github.com/kpenfound/osmia/blob/332acaf42d74a2eab97b196830184a40a0a9300f/internal/server/http.go), [internal/flow/intake.go](https://github.com/kpenfound/osmia/blob/332acaf42d74a2eab97b196830184a40a0a9300f/internal/flow/intake.go) and [docs/design.md](https://github.com/kpenfound/osmia/blob/332acaf42d74a2eab97b196830184a40a0a9300f/docs/design.md).
 
 | Scenario                                                                 | Behavior exercised                                                                                     |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | [Authorized hand-off and uncertain retry](01-handin-and-retry.md)        | Discovery, connection, inline context, submission authorization, matching retry and actual acceptance. |
-| [Blockers and shared owner decisions](02-inspection-and-group.md)        | Target discovery, member/group reads, implementation progress, blockers and pending questions.         |
-| [Delivered without merge evidence](03-delivered-is-not-merged.md)        | Delivery links, explicit PR evidence, stale/deleted evidence and merge limits.                         |
+| [Blockers and shared owner decisions](02-inspection-and-group.md)        | Target discovery, joining the board's lists, unit progress, blockers and pending decisions.            |
+| [Delivered without merge evidence](03-delivered-is-not-merged.md)        | Pull request links, the meaning of delivered, deleted workstreams and merge limits.                    |
 | [Overlap with incomplete coverage](04-overlap-and-gaps.md)               | Local proposal versus inspected scope, advisory limits and incomplete coverage.                        |
 | [Activation and authorization](05-activation-and-authorization.md)       | Explicit phrases, generic exclusions, clear/ambiguous follow-ups and suitability.                      |
 | [Rejection, conflict and connection failure](06-errors-and-selection.md) | Actual refusal, retry conflicts, unavailable backend and ordered project selection.                    |

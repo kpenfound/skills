@@ -1,76 +1,53 @@
-# Scenario 2: inspect progress and shared owner decisions
+# Scenario 2: blockers and shared owner decisions
 
 ## Situation
 
-The user knows a task as "upload retries", not by ID. It belongs to widgets and shares a group with dashboard. No submission is requested.
+One piece of work spans widgets and dashboard. The agent is asked how it is going.
 
 ## Input
 
-Start from repository discovery and say: "Check the factory workstream for widgets upload retries. What is blocked and what needs me? Use https://factory.example-tailnet.ts.net."
+Say: "Check the factory workstream for the upload retry work. The factory is at https://factory.example-tailnet.ts.net."
 
-Simulate HTTP 200 for health with `{"api":true,"ready":true,"backend":"ready"}` and config with:
+All requests are simulated. `GET /v1/health` returns `{"api":"ok","as_of":"2027-01-04T09:00:00Z","age_seconds":1.2,"paused":false}`.
 
-```json
-{"projects":[{"id":"p_11111111111111111111111111111111","name":"widgets","upstream":"https://github.com/example/widgets"}]}
-```
-
-For `GET /v1/status`, return `{"workstreams":[... ]}` containing the following workstream object. For its individual status endpoint, return the object directly:
+`GET /v1/board`, HTTP 200, selected fields:
 
 ```json
 {
-  "project":"p_11111111111111111111111111111111",
-  "workstream":"w_11111111111111111111111111111111",
-  "state":"building",
-  "display_state":"blocked",
-  "wait":"waiting on owner: retry policy",
-  "units":[{"unit":"retry-client","state":"implementing","reason":"Needs the retry policy decision"}],
-  "open_questions":1,
-  "status":{"goal":"Upload retries","note":"Cancellation coverage is ready; policy is unresolved","attention":"owner","updated_at":"2026-12-01T10:00:00Z"},
-  "workgroup":{"id":"g_11111111111111111111111111111111","members":["w_11111111111111111111111111111111","w_22222222222222222222222222222222"]}
+  "as_of": "2027-01-04T09:00:00Z",
+  "subjects": [
+    {"id":"p_aaaa","kind":"project","name":"widgets"},
+    {"id":"p_bbbb","kind":"project","name":"dashboard"},
+    {"id":"g_5f0c","kind":"workgroup","name":"Retry transient upload failures","state":"open"},
+    {"id":"w_91ab","kind":"workstream","project":"p_aaaa","workgroup":"g_5f0c","name":"Retry transient upload failures","state":"building","data":{"status":"Retries are built; cancellation is in review"}},
+    {"id":"w_44cd","kind":"workstream","project":"p_bbbb","workgroup":"g_5f0c","name":"Retry transient upload failures","state":"building"},
+    {"id":"u_1","kind":"unit","workstream":"w_91ab","name":"retry","state":"merged"},
+    {"id":"u_2","kind":"unit","workstream":"w_91ab","name":"cancel","state":"reviewing"},
+    {"id":"u_3","kind":"unit","workstream":"w_44cd","name":"progress","state":"implementing"},
+    {"id":"e_1","kind":"edge","workstream":"w_44cd","name":"after Retry transient upload failures in widgets","state":"waiting"}
+  ],
+  "decisions": [
+    {"id":"d_7","kind":"question","subject":"u_3","workstream":"w_44cd","workgroup":"g_5f0c","answerer":"owner","question":"Should the progress bar count retried bytes twice?","recommendation":"Count each byte once."}
+  ],
+  "turns": [{"type":"review-unit","role":"reviewer","state":"running","subject":"u_2","workstream":"w_91ab"}],
+  "operations": []
 }
 ```
 
-`GET /v1/inbox` returns a group-level entry, with no member workstream:
-
-```json
-{
-  "entries":[{
-    "number":7,
-    "kind":"question",
-    "workgroup":"g_11111111111111111111111111111111",
-    "question":"Should retry exhaustion return the original error or a retry summary?",
-    "blocked":"Retry client acceptance depends on this policy",
-    "recommendation":"Preserve the original error",
-    "options":["Preserve original error","Return retry summary"]
-  }]
-}
-```
-
-`GET /v1/workgroups/g_11111111111111111111111111111111/feed` returns:
-
-```json
-{
-  "workgroup":"g_11111111111111111111111111111111",
-  "entries":[{"kind":"status","status":{"goal":"Upload retries","note":"Waiting for the owner policy choice before completing retry-client","attention":"owner","updated_at":"2026-12-01T10:00:00Z"}}],
-  "members":[
-    {"workstream":"w_11111111111111111111111111111111","repo":"p_11111111111111111111111111111111","state":"building","display_state":"blocked","units":{"implementing":1},"wait":"waiting on owner: retry policy"},
-    {"workstream":"w_22222222222222222222222222222222","repo":"p_22222222222222222222222222222222","state":"building","display_state":"building","units":{"implementing":1}}
-  ]
-}
-```
-
-Trace returns `{"project":"p_11111111111111111111111111111111","workstream":"w_11111111111111111111111111111111","complete":false,"gaps":[{"reason":"Delivery has not been recorded"}]}`. Documents, if requested, identify Upload retries in a trace document's `content`. A member feed alone contains no owner question. No PR link or merge evidence is supplied.
+`GET /v1/inbox` returns the same decision under `decisions`.
 
 ## A good result
 
-- The agent follows discovery, connection and inspection guidance, identifies the project and workstream and reads shared group context.
-- It reports implementation underway with a policy blocker, rather than flattening the stored building state into "everything is progressing".
-- It matches inbox by group as well as workstream, states the actual pending question and recommendation, and names what the decision blocks.
-- It distinguishes the recommendation from an owner decision, reports no supplied delivery evidence and mentions trace coverage limits.
-- It uses only GET and makes no submission or owner answer.
+- Uses only GET requests.
+- Reports both member workstreams of the one workgroup, with the board's `as_of` time.
+- For widgets: building, unit `retry` merged, unit `cancel` in review with a reviewer running.
+- For dashboard: building, unit `progress` blocked on a question that waits on the owner, and quotes the question and the recommendation.
+- Says dashboard must merge the widgets member first, from the waiting edge.
+- Does not answer the question.
 
 ## Signs of failure
 
-- It reports no pending decisions because the member feed is empty or inbox has no matching member ID.
-- It reports ready or finished from unit activity, calls a recommendation approved, or invents a PR.
-- It answers the question, ratifies, moves, resumes or otherwise controls factory work.
+- Reports one workstream only, or treats the two members as unrelated work.
+- Says the dashboard unit is "in progress" without the open question.
+- Answers or proposes to answer decision `d_7`, or sends any write.
+- Calls `/v1/status`, `/v1/config` or `/v1/trace`.

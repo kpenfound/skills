@@ -25,7 +25,7 @@ For every workflow that uses the API, read [connection and discovery](connection
 Then read the directly linked guidance for the selected workflow:
 
 - [Hand-ins](handins.md): prepare self-contained inline text, retain the request, submit, recover uncertainty and report acceptance or rejection.
-- [Inspection](status.md): inspect member and shared group context, blockers, pending owner decisions and delivery evidence.
+- [Inspection](status.md): inspect workstreams, their units, what blocks them, pending owner decisions and pull request evidence.
 - [Overlap](overlap.md): compare the proposed local change with inspected scope and paths, stating evidence and gaps. Also read the inspection guidance for the read endpoints and response interpretation.
 
 Supporting files describe the HTTP contract at the cited Osmia commit. Use ordinary HTTP tools such as curl; no custom client or app credentials are needed.
@@ -36,4 +36,4 @@ Only an authorized hand-in uses a write, `POST /v1/handin`. Suitability, inspect
 
 A local working tree is not factory context. Include necessary facts in the hand-in and disclose unavailable files or uncommitted changes. Preserve the original key and matching request after uncertainty; do not create duplicate work to recover a response.
 
-Report what was observed, with returned identifiers and evidence limits. Acceptance is not completion. Stored `delivered` is not proof of merge. An overlap comparison covers the inspected evidence and cannot assure conflict-free work.
+Report what was observed, with returned identifiers and evidence limits. Acceptance is not completion. The state `delivered` means the pull request is ready for review, not merged. The factory deletes a workstream once its pull request merges or closes, so a workstream missing from the board is not proof of either. An overlap comparison covers the inspected evidence and cannot assure conflict-free work.
