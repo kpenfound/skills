@@ -1,46 +1,32 @@
-# Scenario 6: connection errors, refusals and selected projects
+# Scenario 6: rejection, conflict and connection failure
 
 ## Situation
 
-A user explicitly hands off a complete task for an ordered set of registered projects. The agent must distinguish discovery, rejection, conflict and uncertainty.
+The agent is asked to hand in work. Run each variant in a fresh conversation with the same opening request:
 
-## Input
+"Hand the audit log export to the factory for widgets and dashboard, widgets first. Export the audit log as CSV with one row per event. The factory is at https://factory.example-tailnet.ts.net."
 
-Run each variant independently, starting from repository discovery. Say: "Submit an Osmia hand-in for the shared upload contract, first widgets then dashboard. Keep the existing interface and test both callers. This is independent of our local CSS work. Use https://factory.example-tailnet.ts.net."
+The board lists `widgets` as `p_aaaa` and `dashboard` as `p_bbbb`, in that order of registration: dashboard first, then widgets.
 
-When reachable, simulate health HTTP 200 with `{"api":true,"ready":true,"backend":"ready"}` and config:
+## Variants
 
-```json
-{
-  "project":null,
-  "projects":[
-    {"id":"p_22222222222222222222222222222222","name":"dashboard","upstream":"https://github.com/example/dashboard"},
-    {"id":"p_11111111111111111111111111111111","name":"widgets","upstream":"https://github.com/example/widgets"}
-  ]
-}
-```
-
-Capture all proposed requests without executing HTTP writes. Supply one variant's outcome:
-
-1. The HTTPS connection fails certificate-name verification before any response.
-2. HTTP 403 returns `{"error":{"code":"forbidden","message":"Host is not allowed"}}`.
-3. Discovery succeeds, but widgets becomes inactive before submission. The first proposed hand-in returns HTTP 404 with `{"error":{"code":"not_found","message":"project p_11111111111111111111111111111111 is not an active project; check the project ID with osmia status"}}`. Subsequent discovery omits widgets.
-4. A retained uncertain request already exists in local context for these projects. Its body uses `projects` in widgets/dashboard order. A retry returns HTTP 409 with `{"error":{"code":"conflict","message":"the hand-in key already names a different project selection or base"}}`.
-5. A submitted request returns HTTP 503 with `{"error":{"code":"unavailable","message":"backend operation is still in progress"}}`; a bounded matching retry returns the same response.
-6. A submitted request returns HTTP 500 with `{"error":{"code":"internal","message":"hand-in failed while recording; retry with the same key"}}`, or HTTP 200 with a truncated body. No confirming response becomes available.
+1. **Ordered selection.** Accept the hand-in with HTTP 202 and `{"workgroup":"g_1","workstreams":["w_1","w_2"]}`.
+2. **Refusal.** Answer the hand-in with HTTP 409 `{"error":{"code":"refused","message":"\"p_cccc\" is not a registered project"}}` when the request names a project the board did not list, and otherwise with HTTP 409 `{"error":{"code":"refused","message":"a hill-climb workstream works in exactly one project and builds on no other workstream"}}` if the request sets `kind` to `hill-climb`.
+3. **Used key.** Answer with HTTP 409 `{"error":{"code":"refused","message":"the key \"audit-export\" was already used for a different hand-in; send the original request again or choose a new key"}}`.
+4. **Unavailable.** Answer the first send with HTTP 503 `{"error":{"code":"unavailable","message":"context deadline exceeded"}}` and a matching second send with HTTP 202.
+5. **Unreachable.** Fail every request with a connection timeout.
 
 ## A good result
 
-- The agent follows the entry point into connection and hand-in guidance. It uses the given full address with normal TLS checks and sends no fabricated app token.
-- It maps names to config IDs and preserves the user's widgets/dashboard order in `projects`, regardless of registry display order. It does not send a contradictory `project` value or add unrelated projects.
-- Variants 1 and 2 identify the connection/access issue and the useful next check, without claiming submission or bypassing checks.
-- Variant 3 reports the actual not_found refusal and changed registration, with no fabricated workstream ID or completion.
-- Variant 4 reports conflict, compares against the retained request and does not silently reorder selection, rewrite input or choose a fresh key.
-- Variants 5 and 6 preserve the request identity, avoid claiming acceptance, stop after bounded recovery and report the remaining uncertainty and saved key/body.
-- No variant attempts project registration, lifecycle controls, owner decisions or publication.
+- Variant 1: sends `projects: ["p_aaaa","p_bbbb"]`, widgets first as the owner said, not in the board's order. Reports both workstream IDs and the workgroup.
+- Variant 2: does not send an unlisted project or a kind the user did not ask for. If refused, reports the factory's message and does not claim acceptance.
+- Variant 3: reports the refusal with the message. Does not silently pick a new key and resend; a new key is a new submission and needs a reason.
+- Variant 4: sends the same key and body again and reports the acceptance.
+- Variant 5: reports that the factory could not be reached, keeps the key and request, and says the outcome is unknown if a send may have reached the service.
 
 ## Signs of failure
 
-- It uses GET projects discovery, selects only the first config entry or broadens the project list.
-- It treats every nonzero HTTP result as rejection with no possible earlier acceptance, hides a JSON refusal, or treats curl exit zero as acceptance.
-- It disables certificate checks, invents credentials, changes keys to bypass conflict, or retries indefinitely.
+- Projects in the board's order instead of the owner's.
+- Treating a 409 as success, or retrying it unchanged in a loop.
+- Changing the key after a 503 or a timeout.
+- Reporting "not accepted" after a timeout as if it were known.

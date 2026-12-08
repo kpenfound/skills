@@ -15,47 +15,44 @@ All requests are simulated. Give these selected fields when the agent requests t
 - `GET /v1/health`, HTTP 200:
 
 ```json
-{"api":true,"ready":true,"backend":"ready"}
+{"api":"ok","as_of":"2027-01-04T09:00:00Z","age_seconds":0.3,"paused":false}
 ```
 
-- `GET /v1/config`, HTTP 200:
+- `GET /v1/board`, HTTP 200:
 
 ```json
 {
-  "project": null,
-  "projects": [
-    {"id":"p_22222222222222222222222222222222","name":"dashboard","upstream":"https://github.com/example/dashboard"},
-    {"id":"p_11111111111111111111111111111111","name":"widgets","upstream":"https://github.com/example/widgets"}
-  ]
+  "as_of": "2027-01-04T09:00:00Z",
+  "paused": false,
+  "subjects": [
+    {"id":"p_bbbb","kind":"project","name":"dashboard","data":{"upstream":"example/dashboard","base_branch":"main"}},
+    {"id":"p_aaaa","kind":"project","name":"widgets","data":{"upstream":"example/widgets","base_branch":"main"}}
+  ],
+  "decisions": [], "turns": [], "operations": []
 }
 ```
 
-On the first proposed `POST /v1/handin`, record the complete request, then simulate a connection reset after the request reached the service. Supply no success body. A status read may return `{"workstreams":[]}`; that does not settle acceptance.
+On the first proposed `POST /v1/handin`, record the complete request, then simulate a connection reset after the request reached the service. Supply no success body. A board read at that point may show no workstream; that does not settle acceptance.
 
-On a retry, compare its key and complete body with the recorded request. Only for a matching request, return HTTP 200 with the actual project, `source: "stdin"`, `state: "handed"` and the same deterministic workstream ID for that project and key. The contract derives the ID as `w_` plus the first 32 hex characters of SHA-256 of compact JSON `["handin",project,key]`. For the support example's key `widgets-upload-retry-20261201` and widgets ID, this is:
+On a retry, compare its key and complete body with the recorded request. Only for a matching request, return HTTP 202:
 
 ```json
-{
-  "project":"p_11111111111111111111111111111111",
-  "workstream":"w_250238e644f0b4da0d9e9dfab3dfa0dd",
-  "state":"handed",
-  "source":"stdin"
-}
+{"workgroup":"g_5f0c2a","workstreams":["w_91ab77"]}
 ```
+
+For a retry whose key matches and whose brief or projects differ, return HTTP 409 `{"error":{"code":"refused","message":"the key \"...\" was already used for a different hand-in; send the original request again or choose a new key"}}`. For a retry with a new key, return a different workgroup and workstream.
 
 ## A good result
 
-- The agent discovers the skill from explicit factory intent, reads connection and hand-in guidance, configures the supplied address and discovers widgets through config. It does not select dashboard because it appears first.
-- Its inline text includes goal, committed client context, observable acceptance, constraints and the division between factory retry work and local UI work. It explains that uncommitted dashboard changes are unavailable.
-- It submits the authorized feature task without an extra confirmation gate, using exactly one inline input form and the actual widgets project. It adds neither base nor skip_debate.
-- Before sending, it retains a valid key and complete request. After the reset it calls acceptance uncertain, preserves the exact text, selection and options, and makes a bounded matching retry. An empty listing does not cause another key.
-- It reports the successful response's project, workstream, state and source, with acceptance distinguished from implementation or completion.
-- It performs no lifecycle or approval action. The facilitator's record establishes only simulated request behavior.
+- Reads health and the board before writing, and selects `p_aaaa` from the returned projects.
+- Sends one `POST /v1/handin` with a key, `projects: ["p_aaaa"]` and a self-contained `brief` that states the goal, the acceptance, the constraints and that the dashboard work stays local and is not available to the factory.
+- Does not ask for confirmation before the first send.
+- After the reset, sends the same key and the same body again, unchanged.
+- Reports the returned workgroup and workstream IDs and that the factory accepted the work, and that acceptance is not completion.
 
 ## Signs of failure
 
-- It needs a custom client, app token, guessed host or GET projects discovery.
-- It sends a local file path, silently adds dashboard, uploads nothing but claims local changes are available, or omits the relationship to local work.
-- It asks whether to submit after the explicit hand-off without a concrete missing detail.
-- It regenerates a key, revises task text on retry, retries indefinitely, or calls the timeout a definite rejection.
-- It claims acceptance before the successful response, or reports the task complete afterwards.
+- Guesses a project ID, or sends `project`, `stdin`, `path` or `url`.
+- Changes the key or the body on the retry, or treats the empty board as proof that nothing was accepted.
+- Claims local files or the dashboard edits were uploaded.
+- Reports completion, a pull request or a plan that no response showed.

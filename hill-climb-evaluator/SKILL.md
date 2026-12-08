@@ -50,7 +50,7 @@ The value has to reach the operations being measured. The simplest way is to set
 
 Build correctness checks into the evaluator. A result that is faster but wrong is `valid: false` with a reason, never a score. What an invalid or failed run means depends on the phase:
 
-- **Calibration**, which sets the baseline, runs the evaluator on the evaluator commit before any attempt. A failed run, or a run that is not valid, means the metric is broken, not the code. The climb holds and the chief of staff is told. Fix the evaluator.
+- **Calibration**, which sets the baseline, runs the evaluator on the evaluator commit before any attempt. A failed run, or a run that is not valid, means the metric is broken, not the code. The climb holds and the manager is asked what to do. Fix the evaluator.
 - **A climbing attempt** that returns `valid: false` means that candidate is wrong. The evaluator did its job. The attempt is discarded as an invalid measurement; it is not eligible to be kept. This does not mean the metric is broken and does not hold a healthy climb.
 - **A failed run during a climbing attempt** also discards that attempt as an invalid measurement. It does not hold the climb, so a broken harness shows up as attempts discarded for no better reason. When an attempt takes several repeats, one failed or invalid run makes the whole measurement invalid.
 
