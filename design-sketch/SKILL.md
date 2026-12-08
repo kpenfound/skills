@@ -13,6 +13,14 @@ List each system, module, service, data store and caller that reads, writes or d
 
 Why: a design drawn from the one file in view misses the consumers that break.
 
+While you trace, look for a mechanism that already does the job you are about to add: something that already waits on the same condition, catches the same failure, stores the same fact or makes the same decision. For each one you find, say which of these the change does:
+
+- extends it, so the job still has one mechanism,
+- replaces it, and removes the old one in the same change,
+- stands beside it, with the reason the existing one cannot carry the new case.
+
+Why: each new mechanism that stands beside an old one is reasonable alone, and together they become several partial answers to one problem that nobody can reason about.
+
 ## 2. Sketch two different shapes
 
 Write two sketches that differ in structure, not in naming or detail. A sketch gives:
@@ -42,11 +50,12 @@ If implementing the chosen shape needs workarounds, and then more workarounds, s
 
 ## 5. Record the rejected shape and why
 
-Keep a record with three parts:
+Keep a record with four parts:
 
 - the shape you chose,
 - the shape you rejected,
-- the reason, tied to the tests in step 3.
+- the reason, tied to the tests in step 3,
+- each existing mechanism from step 1 and whether the change extends it, replaces it or stands beside it.
 
 Put the record where the reader of the change will find it, such as the design note, the brief or the report the run asks for, and in the PR text when the task has you write it. How it reads is covered by `handoff-reports`.
 
