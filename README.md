@@ -7,6 +7,7 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 | Skill                                                             | What it does                                                                                              |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [`behavioral-testing`](behavioral-testing/SKILL.md)               | Designs, writes and reviews tests that protect behavior through implementation changes.                   |
+| [`codebase-consolidation`](codebase-consolidation/SKILL.md)       | Audits parallel implementations and redundant tests, then carries out approved consolidations.            |
 | [`debugging`](debugging/SKILL.md)                                 | Walks a bug from report to verified fix in six checked steps.                                             |
 | [`design-sketch`](design-sketch/SKILL.md)                         | Scopes a change before any code exists by sketching two shapes and choosing one.                          |
 | [`handoff-reports`](handoff-reports/SKILL.md)                     | Guides written final reports and handoffs for a reader with little context.                               |
@@ -48,6 +49,7 @@ Each rule has one owner. A skill that needs a rule points to its owner and does 
 | Change-history wording in docs, tests and PR text                 | `no-deltas`                 |
 | Test design, boundaries and reliability                           | `behavioral-testing`        |
 | Design principles, including root-cause tracing (§4)              | `simple-code`               |
+| Cross-system consolidation audits and approved refactors          | `codebase-consolidation`    |
 | How to react to a failing check                                   | `lint-discipline`           |
 | TypeScript type and signature syntax                              | `typescript-best-practices` |
 | PR title, body and commit message content                         | `pr-writing`                |
