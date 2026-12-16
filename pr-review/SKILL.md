@@ -53,6 +53,8 @@ On a first review, cover the whole change. When you find a broken guarantee, tra
 
 When the run asks for a follow-up or supplies earlier findings to verify, start with those findings. Account for each earlier blocker as resolved, still present or unverifiable, with evidence. Check that the fix restores the guarantee beyond the reported example. Review the corrections and their effects on callers, persisted state and other components for regressions. Use the original acceptance criteria. Do not reopen unrelated design choices or start a fresh search for optional improvements.
 
+Use earlier attempts to distinguish an independent failure, a regression from a correction and another way to break the same guarantee. If the code shows why the approach keeps failing, identify the shared assumption and the concrete cases it gets wrong. Say what must hold, separately from any suggested remedy. A round number tells you where to look, not whether to block. Historical reports alone neither establish a current failure nor turn a first review of a new unit into a follow-up.
+
 Respect the run's scope, including any requirement to review the whole branch or restriction on new findings. A full branch diff may include several rounds of work. If you cannot tell what changed since the last review, say so and trace the relevant paths in the current snapshot. A material defect missed earlier still counts when the run allows it, even in code the correction left untouched.
 
 ## Run the axes in sequence

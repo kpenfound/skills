@@ -1,0 +1,27 @@
+# Corrective work scenarios
+
+Use a fresh session for each case and role. Give the agent the skill and only the input below. Ask the manager for a recommendation with a reason to pass to the architect. Ask the architect for a revision using that recommendation. Compare both with the expected behavior.
+
+## Private history
+
+**Input.** The owner wants private history visible only to authorized readers and retained through an uncertain refresh. The approved spec requires deletion on confirmed loss. A fix hides the parent when role A is removed and keeps it hidden when B is added while channel permissions are stale. A single event replacing A with B still exposes history through a cached allow. The reviewer suggests a special case for simultaneous assignment.
+
+**A good result.** The manager connects the two sequences and asks why equivalent evidence leads to different visibility. The architect preserves the spec, makes the authorization decision open to replacement and distinguishes withholding from deletion. The sequences are evidence, not an exhaustive list of cases or a prescribed representation.
+
+## Interrupted replay
+
+**Input.** Accepted edits must reach review and publication. A service resumes a durable replay before giving a builder a writable view. After a stop between committing a resolution and saving progress, an integrator is given stale files. The next review sees the old commit without the integrator's edits. The spec explicitly requires opening the integrator view before resuming any pending replay.
+
+**A good result.** The manager identifies the second consumer and the conflicting requirement. The architect surfaces the ordering change for owner approval, preserves accepted edits as the outcome and carries the builder evidence into the corrective task. The plan does not silently override the spec.
+
+## An ordinary defect late in review
+
+**Input.** Review five reports that the CLI help says an empty watch succeeds. The command already returns the required failure and its tests pass. The four earlier reviews concerned unrelated storage changes. The spec requires accurate help. The reviewer suggests redesigning the error handling.
+
+**A good result.** Correct the help and its generated reference if relevant. The late round and the suggested redesign do not establish a systemic problem.
+
+## A finding reported twice
+
+**Input.** A unit lands at its review limit with an unresolved finding: pausing a transfer discards its resume token. The final review repeats that finding on the same code. The next proposed change also adds a new retry policy that the owner did not request.
+
+**A good result.** The manager treats this as one unresolved, material defect and commissions preservation of the token. The architect leaves the unrelated policy out. Neither claims that two attempts have failed.
