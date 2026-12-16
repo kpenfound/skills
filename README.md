@@ -22,6 +22,7 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 | [`spoken-replies`](spoken-replies/SKILL.md)                       | Shapes replies that are heard aloud rather than read.                                               |
 | [`typescript-best-practices`](typescript-best-practices/SKILL.md) | Gives TypeScript syntax for type design, narrowing, validation and function signatures.             |
 | [`unslop`](unslop/SKILL.md)                                       | Cuts AI tells and filler from prose.                                                                |
+| [`xulux`](xulux/SKILL.md)                                         | Triages Dagger evals, reviews agent traces and prepares Xulux replies and Osmia handoffs.           |
 
 ## Authoring conventions
 
