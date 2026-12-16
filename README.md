@@ -20,6 +20,7 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 | [`pr-writing`](pr-writing/SKILL.md)                               | Writes the PR title, the PR body and the commit message that lands the PR.                          |
 | [`simple-code`](simple-code/SKILL.md)                             | Gives language-agnostic design principles for writing, reviewing and debugging code.                |
 | [`spoken-replies`](spoken-replies/SKILL.md)                       | Shapes replies that are heard aloud rather than read.                                               |
+| [`trello`](trello/SKILL.md)                                       | Manages Trello boards, lists and cards, including the private Dagger investigation backlog.         |
 | [`typescript-best-practices`](typescript-best-practices/SKILL.md) | Gives TypeScript syntax for type design, narrowing, validation and function signatures.             |
 | [`unslop`](unslop/SKILL.md)                                       | Cuts AI tells and filler from prose.                                                                |
 
