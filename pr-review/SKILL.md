@@ -47,16 +47,24 @@ Read surrounding code at the reviewed head, using the supplied code copy when pr
 
 **Standards sources** are the standards documents listed above, and any written rules the run's instructions state. A breach of such a rule is grounded the way a breach of a standards document is.
 
+## Set the review scope
+
+On a first review, cover the whole change. When you find a broken guarantee, trace the other paths that enforce it before reporting. For example, if a retry loses work after a restart, check what happens when the process stops on either side of each durable write in that operation. Group cases with the same cause and remedy within an axis. State the observable result that would resolve the finding across those cases.
+
+When the run asks for a follow-up or supplies earlier findings to verify, start with those findings. Account for each earlier blocker as resolved, still present or unverifiable, with evidence. Check that the fix restores the guarantee beyond the reported example. Review the corrections and their effects on callers, persisted state and other components for regressions. Use the original acceptance criteria. Do not reopen unrelated design choices or start a fresh search for optional improvements.
+
+Respect the run's scope, including any requirement to review the whole branch or restriction on new findings. A full branch diff may include several rounds of work. If you cannot tell what changed since the last review, say so and trace the relevant paths in the current snapshot. A material defect missed earlier still counts when the run allows it, even in code the correction left untouched.
+
 ## Run the axes in sequence
 
-Run both axes one after the other in a single session. Do not use sub-agents or a task tool. Finish the Standards axis before starting the Spec axis, and keep the reasoning for one out of the other so neither colours the findings of the other. Read the diff once for each axis with that axis's question.
+Run both axes one after the other in a single session. Do not use sub-agents or a task tool. Finish the Standards axis before starting the Spec axis, and keep the reasoning for one out of the other so neither colours the findings of the other. Read the parts of the diff in scope once for each axis with that axis’s question.
 
 Never stop to ask the user anything, unless the run provides its own way to ask and routes the answer back to the review. A non-interactive run gives a question no answer, so the review would stall. When something is missing, state the gap in the output and continue with what exists.
 
 ## Standards axis
 
 1. Read every available standards document. Extract the rules that apply to the kinds of file the diff touches.
-2. Check each changed hunk against those rules. Report a breach as a finding that cites the standard's file and the rule. A breach of a documented standard can be a hard finding.
+2. Check each changed hunk in scope against those rules. Report a breach as a finding that cites the standard's file and the rule. A breach of a documented standard can be a hard finding.
 3. Apply the smell baseline below to the changed code, only where no documented standard covers the point.
 
 When no standards documents exist, run the axis on the smell baseline alone and state that in the output.
@@ -121,7 +129,7 @@ Each finding gives:
 - **explanation**: what is wrong and why, carrying the grounding above.
 - **suggested fix**: optional. Include it when the fix is clear and short.
 
-A baseline judgement call is rarely `high`. Reserve `high` on the Standards axis for breaches of a documented standard.
+Before calling a finding `high` or blocking, name the requirement or documented rule, show a reachable input or sequence of events, trace the implementation to the wrong result and explain why the consequence matters. A code trace can establish this without a running reproduction. A rare interruption that loses work qualifies. A hypothetical input with no path into the system, a preference for another design or a missing test alone does not. If the spec explicitly requires a test, judge that requirement directly. Reserve `high` on the Standards axis for breaches of a documented standard.
 
 The run's instructions give the exact output format. Follow that format for the fields above and for the summary; this skill defines no format of its own.
 
