@@ -14,7 +14,7 @@ curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/documents/
 curl --silent --show-error --max-time 30 --include "${OSMIA_URL%/}/v1/history/$OSMIA_WORKSTREAM?limit=200"
 ```
 
-Everything about live work is on the board. Join its lists by ID:
+For work awaiting review or start, inspect `board.queue` and follow the queue inspection guidance. A queued design has no workstream yet. Join its lists by ID:
 
 | Question                | Where to look                                                                                                                                                                                                                                             |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -1,6 +1,6 @@
 # Hand work to the factory
 
-Use this workflow for an explicit hand-off. "Could this go to the factory?" invites discussion, not a submission. An explicit "Hand this to the factory" already authorizes the scoped submission; do not add a confirmation step. Resolve genuinely missing task or target information before sending.
+Use this workflow for an explicit direct hand-off, not a queue proposal. "Could this go to the factory?" invites discussion, not a submission. An explicit "Hand this to the factory" already authorizes the scoped submission; do not add a confirmation step. Resolve genuinely missing task or target information before sending.
 
 ## Prepare the brief
 
@@ -42,7 +42,7 @@ Fields:
 | `skip_debate` | Optional. Goes straight to the owner's ratification. Set it only on the user's request.                                        |
 | `base`        | Optional. A workstream ID of the first project to build on. Set it only on the user's request.                                 |
 
-Send the retained body once. This is the sole write in these workflows:
+Send the retained body once. This is the direct hand-in write:
 
 ```sh
 : "${OSMIA_URL:?Set OSMIA_URL to the configured factory base URL}"

@@ -4,24 +4,24 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 
 ## Skills
 
-| Skill                                                             | What it does                                                                                              |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`behavioral-testing`](behavioral-testing/SKILL.md)               | Designs, writes and reviews tests that protect behavior through implementation changes.                   |
-| [`codebase-consolidation`](codebase-consolidation/SKILL.md)       | Audits parallel implementations and redundant tests, then carries out approved consolidations.            |
-| [`debugging`](debugging/SKILL.md)                                 | Walks a bug from report to verified fix in six checked steps.                                             |
-| [`design-sketch`](design-sketch/SKILL.md)                         | Scopes a change before any code exists by sketching two shapes and choosing one.                          |
-| [`handoff-reports`](handoff-reports/SKILL.md)                     | Guides written final reports and handoffs for a reader with little context.                               |
-| [`hill-climb-evaluator`](hill-climb-evaluator/SKILL.md)           | Writes, reviews and judges the evaluator and metric of a hill climb.                                      |
-| [`lint-discipline`](lint-discipline/SKILL.md)                     | Sets how to react to lint, type-check, test and repository check findings.                                |
-| [`no-comments`](no-comments/SKILL.md)                             | Decides whether a code comment, a lint suppression or an internal Markdown doc may exist.                 |
-| [`no-deltas`](no-deltas/SKILL.md)                                 | Keeps docs, API comments, tests and PR text describing current behavior, not change history.              |
-| [`osmia-factory`](osmia-factory/SKILL.md)                         | Sends authorized work to Osmia, inspects factory progress and compares proposed work with factory scopes. |
-| [`pr-review`](pr-review/SKILL.md)                                 | Reviews a change along two axes: the repository's standards and the spec the PR text states.              |
-| [`pr-writing`](pr-writing/SKILL.md)                               | Writes the PR title, the PR body and the commit message that lands the PR.                                |
-| [`simple-code`](simple-code/SKILL.md)                             | Gives language-agnostic design principles for writing, reviewing and debugging code.                      |
-| [`spoken-replies`](spoken-replies/SKILL.md)                       | Shapes replies that are heard aloud rather than read.                                                     |
-| [`typescript-best-practices`](typescript-best-practices/SKILL.md) | Gives TypeScript syntax for type design, narrowing, validation and function signatures.                   |
-| [`unslop`](unslop/SKILL.md)                                       | Cuts AI tells and filler from prose.                                                                      |
+| Skill                                                             | What it does                                                                                        |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [`behavioral-testing`](behavioral-testing/SKILL.md)               | Designs, writes and reviews tests that protect behavior through implementation changes.             |
+| [`codebase-consolidation`](codebase-consolidation/SKILL.md)       | Audits parallel implementations and redundant tests, then carries out approved consolidations.      |
+| [`debugging`](debugging/SKILL.md)                                 | Walks a bug from report to verified fix in six checked steps.                                       |
+| [`design-sketch`](design-sketch/SKILL.md)                         | Scopes a change before any code exists by sketching two shapes and choosing one.                    |
+| [`handoff-reports`](handoff-reports/SKILL.md)                     | Guides written final reports and handoffs for a reader with little context.                         |
+| [`hill-climb-evaluator`](hill-climb-evaluator/SKILL.md)           | Writes, reviews and judges the evaluator and metric of a hill climb.                                |
+| [`lint-discipline`](lint-discipline/SKILL.md)                     | Sets how to react to lint, type-check, test and repository check findings.                          |
+| [`no-comments`](no-comments/SKILL.md)                             | Decides whether a code comment, a lint suppression or an internal Markdown doc may exist.           |
+| [`no-deltas`](no-deltas/SKILL.md)                                 | Keeps docs, API comments, tests and PR text describing current behavior, not change history.        |
+| [`osmia-factory`](osmia-factory/SKILL.md)                         | Registers Osmia projects, submits work, checks progress and compares proposals with factory scopes. |
+| [`pr-review`](pr-review/SKILL.md)                                 | Reviews a change along two axes: the repository's standards and the spec the PR text states.        |
+| [`pr-writing`](pr-writing/SKILL.md)                               | Writes the PR title, the PR body and the commit message that lands the PR.                          |
+| [`simple-code`](simple-code/SKILL.md)                             | Gives language-agnostic design principles for writing, reviewing and debugging code.                |
+| [`spoken-replies`](spoken-replies/SKILL.md)                       | Shapes replies that are heard aloud rather than read.                                               |
+| [`typescript-best-practices`](typescript-best-practices/SKILL.md) | Gives TypeScript syntax for type design, narrowing, validation and function signatures.             |
+| [`unslop`](unslop/SKILL.md)                                       | Cuts AI tells and filler from prose.                                                                |
 
 ## Authoring conventions
 
