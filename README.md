@@ -65,6 +65,7 @@ Each rule has one owner. A skill that needs a rule points to its owner and does 
 Hand-run scenarios exercise each skill's behavior:
 
 - [`scenarios/osmia-factory`](scenarios/osmia-factory/README.md)
+- [`scenarios/pr-review`](scenarios/pr-review/README.md)
 - [`scenarios/pr-writing`](scenarios/pr-writing/README.md)
 - [`scenarios/debugging`](scenarios/debugging)
 - [`scenarios/handoff-reports`](scenarios/handoff-reports)
