@@ -8,7 +8,7 @@ Describe the proposed behavior, affected interfaces, likely paths and constraint
 
 Then read, using the inspection guidance:
 
-1. `GET /v1/board`. Find the live workstreams of the project and of any project that shares an interface with it. Search by scope, not just by name.
+1. `GET /v1/board`. Check the queue for proposed and ready designs and read candidate briefs before ruling out duplication. Find the live workstreams of the project and of any project that shares an interface with it. Search by scope, not just by name.
 2. For each candidate, `GET /v1/documents/{workstream}` and then its `spec.md` and `plan.json`. A plan lists units, each with a `task`, `acceptance` and a `footprint` of path globs. Read the workgroup's `brief.md` when the spec does not exist yet.
 3. The candidate's unit subjects on the board, for which units have started or merged.
 
