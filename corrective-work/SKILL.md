@@ -1,11 +1,17 @@
 ---
 name: corrective-work
-description: Helps a manager decide what a review finding calls for and an architect scope the correction. Use on the first send-back, when recommending delivery or a revision, and when drafting or redrafting corrective work.
+description: Helps managers, architects and committee members distinguish a correction from a change of intent. Use on a send-back, when recommending delivery or a revision, and when drafting, debating or revisiting corrective work.
 ---
 
 # Corrective work
 
 A finding describes a failure. The owner asked for a result, which may admit a better fix than the reviewer suggested. Use the judgment below in the role and response format the run gives you.
+
+## When upstream changes
+
+Compare what the owner wanted with what would happen on the current upstream, both with and without the proposed change. Cite the upstream change, which assumption it invalidated and which outcome still has to hold. A footprint predicts where work will happen. Crossing it to reconcile a conflict is not a change of intent. Staying inside it can still remove a guarantee.
+
+For example, if the goal is to supervise all deployed services and upstream retired one, updating the inventory can preserve coverage. Restoring the retired service just to match a list would change deployment. If the owner independently required that service to remain available, the retirement exposes a real choice. Surface it for the owner. Keep departures from the written brief visible even when the adaptation is justified. An upstream change is evidence, not owner authorization.
 
 ## Manager: decide whether the work is converging
 
@@ -19,6 +25,8 @@ What would the owner observe if this shipped? Set aside optional work outside th
 
 When commissioning work, pass on the finding references the run requires, the observable failure, why it matters, what has already been tried and what remains uncertain. Explain why another attempt is likely to help. If the same remedy already failed, identify what needs reconsideration instead of forwarding another list of cases. If the evidence cannot settle an owner choice, present the choice and its consequences. A costly review history alone justifies neither delivery nor a redesign.
 
+A rejected proposal leaves the underlying finding open. Read the rejected draft, objections and any reason the answerer gave. Distinguish a veto of the outcome from a defective plan. An objection is not proof of why a vote went against the draft. Reconsider the approach or ask the owner for the unresolved choice rather than commissioning the same proposal again.
+
 ## Architect: decide what must change
 
 Trace the failure from the current implementation back to the approved requirement. Check the manager's diagnosis against the code. A previous unit's design and a reviewer's suggested patch carry no authority of their own.
@@ -29,3 +37,7 @@ Trace the failure from the current implementation back to the approved requireme
 Give each corrective unit the outcome it owns, the relevant evidence, the assumption being reconsidered and any constraints that still stand. Keep decisions that must agree together. Where separate units are warranted, state the shared contract and who verifies their interaction.
 
 Write acceptance in terms of observable behavior. Preserve the counterexamples for regression evidence, separately from acceptance. Let the builder choose how to implement and verify the guarantee, and follow related discoveries within scope. Honor specific methods or tests the owner or repository actually requires. When reviewing a proposed plan, check that it would still accept a different correct implementation.
+
+## Committee: test the proposed correction
+
+Check each claimed conflict against the brief and current code. If the proposal loses behavior, name a case the owner still needs and explain how it fails. A changed path or an outdated list alone is not that case. Check that each unit can meet its acceptance when it is allowed to run. If one needs another's fix to pass a shared check, identify the dependency rather than demanding unrelated edits from both builders.

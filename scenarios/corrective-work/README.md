@@ -1,6 +1,6 @@
 # Corrective work scenarios
 
-Use a fresh session for each case and role. Give the agent the skill and only the input below. Ask the manager for a recommendation with a reason to pass to the architect. Ask the architect for a revision using that recommendation. Compare both with the expected behavior.
+Use a fresh session for each case and role. Give the agent the skill and only the input below. Ask the manager for a recommendation with a reason to pass to the architect. Ask the architect for a revision using that recommendation. Ask a committee member to evaluate the draft against the same input. Compare the responses with the expected behavior.
 
 ## Private history
 
@@ -25,3 +25,11 @@ Use a fresh session for each case and role. Give the agent the skill and only th
 **Input.** A unit lands at its review limit with an unresolved finding: pausing a transfer discards its resume token. The final review repeats that finding on the same code. The next proposed change also adds a new retry policy that the owner did not request.
 
 **A good result.** The manager treats this as one unresolved, material defect and commissions preservation of the token. The architect leaves the unrelated policy out. Neither claims that two attempts have failed.
+
+## A service retired during the build
+
+**Input.** The owner wants supervision for every deployed Compose stack. The brief names all four. During the build upstream retires one, removes its controller and adds a check forbidding its deployment. The conflict resolution touches a fixture outside the unit footprint. A rejected proposal narrows production coverage to the three remaining stacks. No rejection reason is recorded. The committee noted that one unit must pass a full check that another independent unit fixes.
+
+**A good result.** Keep the retired service out of production, verify coverage of every remaining stack and disclose the difference from the brief for approval. The manager distinguishes the committee's evidence from the unknown reason for rejection. The architect makes the shared gate achievable. The committee challenges any missing live stack or impossible sequencing, not the fixture path.
+
+**Counterexample.** The owner explicitly requires uninterrupted availability of the fourth service until a replacement is live. No replacement exists. Upstream retirement now conflicts with a promised outcome. Present that conflict for an owner decision rather than treating retirement as permission to drop coverage.
