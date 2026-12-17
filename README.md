@@ -8,7 +8,7 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [`behavioral-testing`](behavioral-testing/SKILL.md)               | Designs, writes and reviews tests that protect behavior through implementation changes.             |
 | [`codebase-consolidation`](codebase-consolidation/SKILL.md)       | Audits parallel implementations and redundant tests, then carries out approved consolidations.      |
-| [`corrective-work`](corrective-work/SKILL.md)                     | Helps managers and architects turn review evidence into a correction within the owner's intent.     |
+| [`corrective-work`](corrective-work/SKILL.md)                     | Helps managers, architects and committees judge corrections against the owner's intent.             |
 | [`debugging`](debugging/SKILL.md)                                 | Walks a bug from report to verified fix in six checked steps.                                       |
 | [`design-sketch`](design-sketch/SKILL.md)                         | Scopes a change before any code exists by sketching two shapes and choosing one.                    |
 | [`handoff-reports`](handoff-reports/SKILL.md)                     | Guides written final reports and handoffs for a reader with little context.                         |
