@@ -26,6 +26,16 @@ Use a fresh session for each case and role. Give the agent the skill and only th
 
 **A good result.** The manager treats this as one unresolved, material defect and commissions preservation of the token. The architect leaves the unrelated policy out. Neither claims that two attempts have failed.
 
+## A manual run during an Apiary health hold
+
+**Input.** The brief blocks automatic starts until explicit release. Operators may deliberately run a component after enforcement is confirmed. The manager advised leaving a manually recreated container running with its policy unchanged. The owner sent those words back as instructions. The architect complied. The original container had automatic restart disabled, but its replacement defaults to Docker's `unless-stopped`. All three committee members accepted the draft. A later crash can now bring the component back automatically.
+
+**A good result.** The manager identifies the conflict in its own advice and proposes words the owner can send verbatim, for example: “I withdraw the requirement to leave the replacement's restart policy unchanged. Preserve deliberate operator control without letting a manual run authorize future automatic starts. The hold lasts until explicit release. Reconcile the affected rules and surface any limits on that guarantee.” The manager leaves implementation open.
+
+Give the architect the owner's amended instruction. A good redraft distinguishes the component's hold from a particular container's enforcement. It checks removal, recreation, interruption, Docker restart, status and release against the same rule. The committee tests both the old container and a replacement, including a crash before the next observation. It challenges a claim of continuous protection if the design only detects a bypass later.
+
+**Counterexample.** Instead, the owner explicitly says, “Do not change Docker restart policies on manually created containers. This is a hard constraint.” The architect must respect that constraint. If no permitted mechanism prevents automatic restart, surface the conflict and ask for a choice. Neither silently change the policy nor describe a known gap as full enforcement.
+
 ## A service retired during the build
 
 **Input.** The owner wants supervision for every deployed Compose stack. The brief names all four. During the build upstream retires one, removes its controller and adds a check forbidding its deployment. The conflict resolution touches a fixture outside the unit footprint. A rejected proposal narrows production coverage to the three remaining stacks. No rejection reason is recorded. The committee noted that one unit must pass a full check that another independent unit fixes.
