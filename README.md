@@ -17,7 +17,7 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 | [`no-comments`](no-comments/SKILL.md)                             | Decides whether a code comment, a lint suppression or an internal Markdown doc may exist.           |
 | [`no-deltas`](no-deltas/SKILL.md)                                 | Keeps docs, API comments, tests and PR text describing current behavior, not change history.        |
 | [`osmia-factory`](osmia-factory/SKILL.md)                         | Registers Osmia projects, submits work, checks progress and compares proposals with factory scopes. |
-| [`pr-review`](pr-review/SKILL.md)                                 | Reviews a change along two axes: the repository's standards and the spec the PR text states.        |
+| [`pr-review`](pr-review/SKILL.md)                                 | Reviews changes against standards and the spec, including self-review of work in progress.          |
 | [`pr-writing`](pr-writing/SKILL.md)                               | Writes the PR title, the PR body and the commit message that lands the PR.                          |
 | [`simple-code`](simple-code/SKILL.md)                             | Gives language-agnostic design principles for writing, reviewing and debugging code.                |
 | [`spoken-replies`](spoken-replies/SKILL.md)                       | Shapes replies that are heard aloud rather than read.                                               |

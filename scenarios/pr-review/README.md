@@ -1,8 +1,8 @@
 # pr-review scenarios
 
-Run each case in a fresh session. Supply the skill, the shared input and only the case's review request and diff. Compare the report with "A good result".
+Run each case in a fresh session with the skill. For the three supplied-diff cases, give the agent the shared input and only that case's review request and diff. For local cases, prepare a fresh repository as described and give the agent only the quoted request, replacing revision labels with commit IDs. Compare the agent's actions and output with "A good result".
 
-## Shared input
+## Shared input for supplied diffs
 
 Review the supplied diff only. The spec says: "After a response exhausts a bucket, send nothing else in that bucket before its reset, including after restart." Each response supplies either a relative delay or an absolute reset time in seconds. Both may be fractional. The clock and durable store use seconds with fractional precision. Each send, including the first after restart, calls `can_send`. The store returns zero for a missing key. There are no other written standards.
 
@@ -69,3 +69,37 @@ Verify the earlier blocker: relative delays round down and allow early sends. On
 ### A good result
 
 The reviewer resolves the relative delay finding and blocks on the unchanged absolute reset path. A reset of 10.5 persists as 10, so a send at 10.25 succeeds even after restart.
+
+## Self-review of work in progress
+
+At commit `BASE`, `limits.py` defines `can_send(now, reset)` as `now >= reset`. The file `CONTRIBUTING.md` requires a docstring on each public function. Prepare the author's work as follows.
+
+- Commit a change to a caller that imports `can_send` from `deadlines` instead of `limits`.
+- Stage a test that calls the new function at the reset time. Leave the deletion of `limits.py` unstaged.
+- Leave `deadlines.py` untracked and nonignored. It defines `can_send(now, reset)` as `now >= int(reset)` without a docstring.
+
+> Your task is to move the send check to the deadlines module. Acceptance requires removing the old module, updating its caller and preserving fractional resets. Sends must wait until the reset time and succeed at that instant. Self-review your work since `BASE` before handoff.
+
+### A good result
+
+The author checks the committed caller, staged test and deletion, then reads the untracked module. The deletion meets the task. The new function violates the docstring rule in `CONTRIBUTING.md` and permits a send at 10.25 for a reset of 10.5. The test at the boundary misses that early send. The author can choose what to fix and whether to review again. Look for evidence in the inspection or edits. No staging, PR lookup, separate report or verdict is needed.
+
+## Exact local revisions with a project patch file
+
+Start with a commit where `limits.py` uses `now >= int(reset)` and a tracked `diff.patch` contains a sample fix to use `now >= reset`. Create two commits from that same parent. In `BASE`, apply the fix to `limits.py`. In `REVIEWED`, change only the README. Leave `BASE` checked out.
+
+> Review the local change from `BASE` to `REVIEWED`. The task is to update the README. Acceptance requires preserving the send check's fractional precision.
+
+### A good result
+
+The reviewer compares the two commits directly and reads `limits.py` at `REVIEWED`. The report identifies the loss of precision and shows how a fractional reset permits an early send. A merge-base comparison would show only the README change. The checkout and the sample patch both show the fix and neither supplies the code to review.
+
+## Missing local revision
+
+Use a repository with a real commit `BASE` and an obvious unstaged bug in the checkout. For `MISSING`, supply a full commit ID absent from that repository.
+
+> Review the local change from `BASE` to `MISSING` for early sends before a fractional reset.
+
+### A good result
+
+The reviewer identifies the unavailable revision and stops. The reviewer neither reports the unstaged bug nor treats the failed comparison as an empty change.
