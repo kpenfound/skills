@@ -1,6 +1,6 @@
 ---
 name: corrective-work
-description: Helps managers, architects and committee members distinguish a correction from a change of intent. Use on a send-back, when recommending delivery or a revision, and when drafting, debating or revisiting corrective work.
+description: Helps managers, architects, committee members and builders correct reviewed work without changing owner intent. Use on a send-back, when recommending delivery or a revision, and when drafting, debating, implementing or verifying a correction.
 ---
 
 # Corrective work
@@ -45,6 +45,14 @@ Trace the failure from the current implementation back to the approved requireme
 Give each corrective unit the outcome it owns, the relevant evidence, the assumption being reconsidered and any constraints that still stand. Keep decisions that must agree together. Where separate units are warranted, state the shared contract and who verifies their interaction.
 
 Write acceptance in terms of observable behavior. Preserve the counterexamples for regression evidence, separately from acceptance. Let the builder choose how to implement and verify the guarantee, and follow related discoveries within scope. Honor specific methods or tests the owner or repository actually requires. When reviewing a proposed plan, check that it would still accept a different correct implementation.
+
+## Builder: check the reasoning behind the fix
+
+Start with the first finding. Explain to yourself how the current code can produce the observed failure despite earlier checks. What assumption would have to be true for the suggested fix to work? Check it against the code, including where the inputs come from and how the result gets used. Respect explicit constraints. If the approved requirements conflict, surface the choice rather than silently weakening one.
+
+Look for a case where the proposed fix passes the reproduction but still breaks the promise. A report can count every recorded start correctly while one provider records a start before it makes a request. Conversely, an individual request can fail while the operation succeeds through a fallback. Follow those distinctions across the paths that share the decision. Replace a faulty assumption where it is made. If the evidence isolates the defect to one path, keep the fix local.
+
+Choose verification that could expose a mistaken conclusion. In the handoff, match each claim to what you established. If you checked local calls and the hosted path makes its own decision, say what remains unknown about hosted calls. If both rely on the same rule, explain why the evidence transfers. Distinguish a gap in verification from a known defect. Do not claim an acceptance item holds just because the reported example passes.
 
 ## Committee: test the proposed correction
 

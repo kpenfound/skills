@@ -8,7 +8,7 @@ Agent skills for coding agents. Each top-level folder holding a `SKILL.md` is on
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [`behavioral-testing`](behavioral-testing/SKILL.md)               | Designs, writes and reviews tests that protect behavior through implementation changes.             |
 | [`codebase-consolidation`](codebase-consolidation/SKILL.md)       | Audits parallel implementations and redundant tests, then carries out approved consolidations.      |
-| [`corrective-work`](corrective-work/SKILL.md)                     | Helps managers, architects and committees judge corrections against the owner's intent.             |
+| [`corrective-work`](corrective-work/SKILL.md)                     | Helps teams plan, implement and verify corrections against the owner's intent.                      |
 | [`debugging`](debugging/SKILL.md)                                 | Walks a bug from report to verified fix in six checked steps.                                       |
 | [`design-sketch`](design-sketch/SKILL.md)                         | Scopes a change before any code exists by sketching two shapes and choosing one.                    |
 | [`handoff-reports`](handoff-reports/SKILL.md)                     | Guides written final reports and handoffs for a reader with little context.                         |
@@ -56,7 +56,7 @@ Each rule has one owner. A skill that needs a rule points to its owner and does 
 | TypeScript type and signature syntax                              | `typescript-best-practices` |
 | PR title, body and commit message content                         | `pr-writing`                |
 | Grading a change against standards and spec                       | `pr-review`                 |
-| Deciding what to change after review and scoping a revision       | `corrective-work`           |
+| Planning and verifying corrections after review                   | `corrective-work`           |
 | The six-step bug loop                                             | `debugging`                 |
 | Scoping and shape choice before code                              | `design-sketch`             |
 | Layout of written reports and handoffs                            | `handoff-reports`           |
