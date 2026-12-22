@@ -1,11 +1,19 @@
 ---
 name: corrective-work
-description: Helps managers, architects, committee members and builders correct reviewed work without changing owner intent. Use on a send-back, when recommending delivery or a revision, and when drafting, debating, implementing or verifying a correction.
+description: Helps managers, architects, committee members and builders correct reviewed work without changing owner intent. Use when drafting or debating acceptance criteria, recommending delivery or a revision, and implementing or verifying a correction.
 ---
 
 # Corrective work
 
-A finding describes a failure. The owner asked for a result, which may admit a better fix than the reviewer suggested. Use the judgment below in the role and response format the run gives you.
+A finding is a claim to check. It can expose a defect in the implementation, a gap in the evidence or an assumption the team added to the request. Use the judgment below in the role and response format the run gives you.
+
+## Keep the promise the same size
+
+Before the first draft and on each revision, ask: could a solution meet the owner's request and still fail this criterion? What would actually go wrong for the user? Keep explicit constraints and necessary consequences of the request, including safety and privacy. Challenge extra promises about precision, failure conditions, implementation or proof. Repeating an assumption in a plan, objection and review gives it no more authority.
+
+For example, "let me dictate on my phone without uploading audio" rules out a network fallback. It doesn't require proof that the recognizer consumed every audio sample. Dropping the last word on release is worth investigating. Disabling dictation on every supported phone to avoid that risk fails the request outright.
+
+Separate what the product must do from how engineering checks it and when a release may proceed. A target device identifies where the feature must work. It doesn't by itself require a device trial before merging. Keep a rollout condition attached to the action it governs. If evidence is missing, say what remains uncertain and how that affects the decision at hand. Never claim a check passed because it wasn't possible to run it.
 
 ## When upstream changes
 
@@ -22,6 +30,8 @@ What would the owner observe if this shipped? Set aside optional work outside th
 - An isolated defect with a sound design warrants a local fix.
 - A regression warrants checking both the behavior the correction restored and what it broke.
 - Different examples of the same failure can expose a bad assumption. Even on the first pass, ask whether the proposed remedy adds an exception to a rule that cannot represent a valid case. Reconsider the approach when the evidence supports that, regardless of the review count.
+
+If a review demands more than the approved wording, explain the mismatch instead of passing the demand on as a fix. If the approved wording itself goes too far, name the exact clause and propose an explicit amendment through the run's approval path. Until amended, it still applies.
 
 When commissioning work, pass on the finding references the run requires, the observable failure, why it matters, what has already been tried and what remains uncertain. Explain why another attempt is likely to help. If the same remedy already failed, identify what needs reconsideration instead of forwarding another list of cases. If the evidence cannot settle an owner choice, present the choice and its consequences. A costly review history alone justifies neither delivery nor a redesign.
 
@@ -54,7 +64,9 @@ Look for a case where the proposed fix passes the reproduction but still breaks 
 
 Choose verification that could expose a mistaken conclusion. In the handoff, match each claim to what you established. If you checked local calls and the hosted path makes its own decision, say what remains unknown about hosted calls. If both rely on the same rule, explain why the evidence transfers. Distinguish a gap in verification from a known defect. Do not claim an acceptance item holds just because the reported example passes.
 
-## Committee: test the proposed correction
+## Committee: test the proposed requirements
+
+Try to satisfy every clause while making the feature useless. Then try to deliver the requested behavior with a different design or different evidence. If the draft accepts the first or excludes the second without cause, identify the faulty clause and explain how to narrow or reword it. Apply this test to your own objections too.
 
 Review the resulting design, including the unchanged requirements the amendment relies on. Follow the proposed behavior beyond the immediate fix. For example, if a manual action is allowed during a hold, what can automation do afterward? Report related contradictions together, with the behavior each would break.
 

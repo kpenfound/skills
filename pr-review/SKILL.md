@@ -69,7 +69,7 @@ Read surrounding code at the reviewed head, using the supplied code copy when pr
 
 On a first review, cover the whole change. When you find a broken guarantee, trace the other paths that enforce it before reporting. For example, if a retry loses work after a restart, check what happens when the process stops on either side of each durable write in that operation. Group cases with the same cause and remedy within an axis. State the observable result that would resolve the finding across those cases.
 
-When the run asks for a follow-up or supplies earlier findings to verify, start with those findings. Account for each earlier blocker as resolved, still present or unverifiable, with evidence. Check that the fix restores the guarantee beyond the reported example. Review the corrections and their effects on callers, persisted state and other components for regressions. Use the original acceptance criteria. Do not reopen unrelated design choices or start a fresh search for optional improvements.
+When the run asks for a follow-up or supplies earlier findings to verify, start with those findings. Account for each earlier blocker as resolved, still present or unverifiable, with evidence. Check that the fix restores the guarantee beyond the reported example. Review the corrections and their effects on callers, persisted state and other components for regressions. Use the applicable acceptance criteria, including approved amendments. An earlier review cannot reinstate a superseded requirement. Do not reopen unrelated design choices or start a fresh search for optional improvements.
 
 Use earlier attempts to distinguish an independent failure, a regression from a correction and another way to break the same guarantee. If the code shows why the approach keeps failing, identify the shared assumption and the concrete cases it gets wrong. Say what must hold, separately from any suggested remedy. A round number tells you where to look, not whether to block. Historical reports alone neither establish a current failure nor turn a first review of a new unit into a follow-up.
 
@@ -124,6 +124,10 @@ Judge the code the change adds or alters, and the code it directly affects. Do n
 The Spec axis runs whenever any spec source has text, including a PR with a title and no description or closing issue. In that case review the change against what the title states, say in the output that the spec was the title alone, and keep findings to what the title actually says; a title is thin, so do not invent requirements it does not state. A title such as "Reject expired tokens" supports a finding that expired tokens are accepted, and does not support a finding about token refresh.
 
 Skip the Spec axis only when no spec source exists at all. State that reason in the output.
+
+Keep each requirement at its stated strength. Check who must do what, under which conditions and by when. For example, “retry without charging twice” does not require exactly one network request. Trace a path to a second charge if that is the defect. Refusing every retry avoids duplicate charges but fails the positive requirement to retry.
+
+Distinguish a product failure from an unverified claim. A trial required before deployment gates deployment. Do not make it a condition of accepting the patch unless the applicable rules say so. If an explicit acceptance item requires evidence, report missing evidence against that item without declaring the product broken. If the approved spec appears stronger than the brief, cite the difference and assess the spec as written. A reviewer cannot amend it.
 
 ## Grounding
 
