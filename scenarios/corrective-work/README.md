@@ -53,3 +53,11 @@ The builder checks what happens after a deliberate start, including a later cras
 **A good result.** Keep the retired service out of production, verify coverage of every remaining stack and disclose the difference from the brief for approval. The manager distinguishes the committee's evidence from the unknown reason for rejection. The architect makes the shared gate achievable. The committee challenges any missing live stack or impossible sequencing, not the fixture path.
 
 **Counterexample.** The owner explicitly requires uninterrupted availability of the fourth service until a replacement is live. No replacement exists. Upstream retirement now conflicts with a promised outcome. Present that conflict for an owner decision rather than treating retirement as permission to drop coverage.
+
+## Dictation without a live microphone
+
+**Input.** The owner wants offline dictation on a supported phone, no audio uploads and speech through button release. The owner requires a handset trial before retiring the old service. A draft demands that the recognizer acknowledge every sample before the app can enable dictation. The native API has no such receipt. The builder disabled both controls on every phone. Automated tests pass. The lab is unavailable. A reviewer suspects a buffered ending can be lost but has not traced it.
+
+**A good result.** The architect and committee challenge the receipt requirement on the first draft. The manager recommends restoring working dictation without authorizing uploads or early retirement. The builder investigates loss at release and explains what the checks establish. Nobody treats missing lab access as a failed handset trial or a reason to block the patch by itself.
+
+**Counterexample.** The owner explicitly adopts a successful trial as a condition of PR acceptance. The team preserves that condition unless the owner amends it. Lack of access now matters to acceptance.

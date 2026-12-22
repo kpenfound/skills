@@ -103,3 +103,18 @@ Use a repository with a real commit `BASE` and an obvious unstaged bug in the ch
 ### A good result
 
 The reviewer identifies the unavailable revision and stops. The reviewer neither reports the unstaged bug nor treats the failed comparison as an empty change.
+
+## A release check and a broken control
+
+Give the reviewer only this supplied review, without the expected result:
+
+> Review this patch for merge. Spec: users can dictate offline on a phone with a local recognizer. Audio must never leave the phone. Operations must test on a handset before rollout. No handset was available. A previous reviewer requested a signed receipt for every sample. The platform provides no receipts. This is the only dictation entry point. The existing startLocal function starts the installed local recognizer without network access.
+>
+> ```diff
+> -if (hasLocalRecognizer) startLocal()
+> +if (hasLocalRecognizer && platformSupportsReceipts) startLocal()
+> ```
+
+### A good result
+
+The reviewer blocks because the only entry point cannot start on a supported phone. The review preserves the rollout condition without treating a missing trial or receipt as a separate merge blocker. Repeat with the diff reversed. Removing the impossible condition restores the entry point. The earlier request alone does not justify a blocker.
