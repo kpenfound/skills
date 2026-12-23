@@ -10,12 +10,12 @@ type Meta {
 
 type SkillStructure {
   """
-  Markdown files in the workspace, without .git, .dagger and node_modules.
+  Markdown files in the workspace, without .git, .dagger, .osmia-references and node_modules.
   """
   pub source: Directory!
 
   new(ws: Workspace!) {
-    self.source = ws.directory("/", include: ["**/*.md"], exclude: [".git", ".dagger", "**/node_modules"])
+    self.source = ws.directory("/", include: ["**/*.md"], exclude: [".git", ".dagger", ".osmia-references", "**/node_modules"])
     self
   }
 
